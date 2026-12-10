@@ -37,6 +37,7 @@ export const navigationContent: NavigationContent = {
   primary: [
     { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
+    { label: "Journal", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ],
   footer: [

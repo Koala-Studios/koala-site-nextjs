@@ -17,6 +17,18 @@
   max-width: 36ch;
 }
 
+.heroCopy {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.heroActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+}
+
 .proof {
   border-top: var(--ks-rule);
   display: grid;

@@ -27,7 +27,7 @@ const homeHeroLine = "Shopify stores, Meta ads and email for food, supplement an
 export const metadata: Metadata = createPageMetadata({
   title: "Shopify Design, Meta Ads & Email Marketing Agency",
   description:
-    "Koala Studios is a Toronto ecommerce studio for food, supplement and wellness brands: Shopify stores, Meta ads, Klaviyo email, packaging and 3D renders. See the work, then start a project.",
+    "Toronto ecommerce studio for food, supplement and wellness brands: Shopify stores, Meta ads, Klaviyo email, packaging and 3D renders. Start with a free audit.",
   path: "/",
 });
 
@@ -45,9 +45,14 @@ export default function Home() {
         </h1>
         <div className={styles.heroLead}>
           <p className={styles.heroLine}>{homeHeroLine}</p>
-          <Cta href="/contact" data-analytics-cta="home-first-screen">
-            Start a project
-          </Cta>
+          <div className={styles.heroActions}>
+            <Cta href={auditOffer.href} data-analytics-cta="home-first-screen-audit">
+              {auditOffer.shortCta}
+            </Cta>
+            <Cta href="/contact" variant="text" data-analytics-cta="home-first-screen">
+              Start a project
+            </Cta>
+          </div>
         </div>
         <HeroReel
           className={styles.hero}

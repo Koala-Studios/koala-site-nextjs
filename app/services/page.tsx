@@ -81,7 +81,17 @@ export default function ServicesPage() {
           Design. Build. <em>Grow.</em>
         </h1>
         <div className={styles.heroFoot}>
-          <p className="ks-lede">{servicesContent.hero.summary}</p>
+          <div className={styles.heroCopy}>
+            <p className="ks-lede">{servicesContent.hero.summary}</p>
+            <div className={styles.heroActions}>
+              <Cta href={auditOffer.href} data-analytics-cta="services-first-screen-audit">
+                {auditOffer.shortCta}
+              </Cta>
+              <Cta href="/contact" variant="text" data-analytics-cta="services-first-screen">
+                Start a project
+              </Cta>
+            </div>
+          </div>
           <dl className={styles.proof}>
             {servicesContent.proof.map((item) => (
               <div key={item.label}>

@@ -10,11 +10,15 @@ import { toAbsoluteUrl } from "@/lib/routes";
 
 import styles from "../contact/contact.module.css";
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Contact Koala Studios",
-  description: "Tell us a little about your company to get started with Koala Studios.",
-  path: "/contact-short",
-});
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Get your free audit",
+    description: "Tell us a little about your company to get started with Koala Studios.",
+    path: "/contact-short",
+  }),
+  // A near-copy of /contact for Maya's page and the free-audit buttons; /contact is the indexed page.
+  robots: { index: false, follow: true },
+};
 
 const contactJsonLd = {
   "@context": "https://schema.org",
@@ -36,7 +40,7 @@ export default function ContactShortPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
       />
-      <Folio className={styles.folio} items={["Contact", "Short intake", "Canada"]} />
+      <Folio className={styles.folio} items={["Contact", "Short intake", "Toronto"]} />
       <section className={styles.split} aria-labelledby="contact-title">
         <div className={styles.intro}>
           <Suspense fallback={<ContactIntroView isAudit />}>

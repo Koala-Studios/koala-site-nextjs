@@ -21,7 +21,7 @@ import { titleFit } from "@/lib/title-fit";
 import styles from "./maya.module.css";
 
 export const metadata = createPageMetadata({
-  title: "Maya Amani | Ecommerce Growth at Koala Studios",
+  title: "Maya Amani, Ecommerce Growth",
   description:
     "Maya Amani, Chief Marketing & Growth Officer at Koala Studios. 15+ years growing consumer brands across CPG, food, supplements and wellness, from retail channels to Shopify, email and paid growth.",
   path: "/maya",
