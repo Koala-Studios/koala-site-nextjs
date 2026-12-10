@@ -1347,6 +1347,7 @@ export const caseStudies: CaseStudyContent[] = [
     creatives: [
       {
         title: "Black Friday to Christmas",
+        accent: "Christmas",
         note: "The Black Friday email is at the top of this page. These two bookended it: an early-access send the week before, and the holiday sale that runs to Christmas Eve.",
         items: [
           {
