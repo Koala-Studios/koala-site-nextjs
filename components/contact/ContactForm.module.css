@@ -3,18 +3,6 @@
   gap: 1.5rem;
 }
 
-.auditNote {
-  border-top: var(--ks-rule);
-  display: grid;
-  gap: 0.5rem;
-  padding-top: 0.9rem;
-}
-
-.auditNote p {
-  color: var(--ks-muted);
-  max-width: 48ch;
-}
-
 .previewNote {
   border-left: 2px solid var(--ks-green);
   color: var(--ks-muted);

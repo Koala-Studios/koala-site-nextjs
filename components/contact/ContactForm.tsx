@@ -9,7 +9,6 @@ import { Cta } from "@/components/site/Cta";
 import { analyticsConfig } from "@/lib/analytics";
 import { markPendingContactSubmit, trackEvent } from "@/lib/gtag";
 import { attributionEventParams, attributionFields, captureAttribution } from "@/lib/attribution";
-import { auditOffer } from "@/lib/content/audit";
 
 import styles from "./ContactForm.module.css";
 
@@ -92,7 +91,6 @@ export function ContactForm({ short = false }: { short?: boolean }) {
 
   return (
     <div className={styles.formBlock}>
-      {isAudit && !short && <div className={styles.auditNote}><span className="ks-label">{auditOffer.title}</span><p>{auditOffer.summary}</p></div>}
       {process.env.NEXT_PUBLIC_LOCAL_PREVIEW === "true" && <p className={styles.previewNote}>Local preview: submissions stay in this browser and are not sent.</p>}
       <form
         className={styles.form}
@@ -103,7 +101,7 @@ export function ContactForm({ short = false }: { short?: boolean }) {
       >
         <input type="hidden" name="form-name" value="contact" />
         {Object.entries(attribution).map(([key, value]) => <input type="hidden" key={key} name={key} value={value} />)}
-        <p className={styles.hidden}>
+        <p className={styles.hidden} aria-hidden="true" data-nosnippet="">
           <label>
             Don&apos;t fill this out if you&apos;re human:{" "}
             <input name="bot-field" />
