@@ -6,7 +6,6 @@ import { Reveal } from "@/components/animation/Reveal";
 import { HeroReel } from "@/components/home/HeroReel";
 import { ResultsRow } from "@/components/results/ResultsRow";
 import { BrandsBuiltFor } from "@/components/brands/BrandsBuiltFor";
-import { PlatformLogos } from "@/components/brands/PlatformLogos";
 import { Cta } from "@/components/site/Cta";
 import { Arch, Folio, SectionHead } from "@/components/system";
 import { Doodle } from "@/components/system/Doodle";
@@ -15,7 +14,7 @@ import { Icon, serviceIcon } from "@/components/system/Icons";
 import { LineArt } from "@/components/system/LineArt";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { servicesContent } from "@/content/pages/services";
-import { getPublishedCaseStudies } from "@/lib/content";
+import { getPublishedCaseStudies, isMarketingCase } from "@/lib/content";
 import { auditOffer } from "@/lib/content/audit";
 import { homeResults } from "@/lib/content/results";
 import { createPageMetadata } from "@/lib/metadata";
@@ -32,7 +31,8 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function Home() {
-  const caseStudies = getPublishedCaseStudies().slice(0, 6);
+  // Marketing cases have the results band above; Selected work stays with stores, packaging and design.
+  const caseStudies = getPublishedCaseStudies().filter((caseStudy) => !isMarketingCase(caseStudy)).slice(0, 6);
 
   return (
     <div className="ks-page">
@@ -133,24 +133,21 @@ export default function Home() {
             <Arch src="/images/project/ara/ara_plants.jpg" alt="ÄRA protein coffee packaging among trailing plants" sizes="(max-width: 900px) 100vw, 36vw" />
             <Folio className={styles.archFolio} items={["ÄRA × Magnum", <em key="k" className="ks-it">Packaging</em>]} />
           </Reveal>
-          <div>
-            <DrawOnView className="ks-index">
-              {servicesContent.offerings.map((offering, index) => (
-                <Link className={`ks-index__row ${styles.serviceRow}`} href={offering.href} key={offering.href} style={{ "--i": index } as CSSProperties}>
-                  <span className="ks-label">{offering.number}</span>
-                  <span>
-                    <span className={styles.serviceTitle}>
-                      <Icon name={serviceIcon(offering.href)} />
-                      <span className="ks-x ks-index__name">{offering.title}</span>
-                    </span>
-                    <span className={styles.serviceCopy}>{offering.copy}</span>
+          <DrawOnView className="ks-index">
+            {servicesContent.offerings.map((offering, index) => (
+              <Link className={`ks-index__row ${styles.serviceRow}`} href={offering.href} key={offering.href} style={{ "--i": index } as CSSProperties}>
+                <span className="ks-label">{offering.number}</span>
+                <span>
+                  <span className={styles.serviceTitle}>
+                    <Icon name={serviceIcon(offering.href)} />
+                    <span className="ks-x ks-index__name">{offering.title}</span>
                   </span>
-                  <span className="ks-index__meta">{offering.kicker}</span>
-                </Link>
-              ))}
-            </DrawOnView>
-            <PlatformLogos />
-          </div>
+                  <span className={styles.serviceCopy}>{offering.copy}</span>
+                </span>
+                <span className="ks-index__meta">{offering.kicker}</span>
+              </Link>
+            ))}
+          </DrawOnView>
         </div>
       </section>
 
