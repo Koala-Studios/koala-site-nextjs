@@ -22,8 +22,8 @@ export const siteSettings: SiteSettings = {
   // Only real profile URLs. An empty slot stays out of the page and the structured data.
   social: {
     linkedin: "https://www.linkedin.com/company/koala-studios",
-    // Google Business Profile: Frank to paste the profile's share URL here once it exists.
-    googleBusinessProfile: "",
+    // The Google Business Profile's stable Maps link (customer ID), not a short share link.
+    googleBusinessProfile: "https://www.google.com/maps?cid=17929094590726402758",
   },
   cta: {
     primaryLabel: "Start a conversation",
